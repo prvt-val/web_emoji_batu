@@ -1,84 +1,232 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🗿 OVAL - Share Code</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VaLenT 野望流 | 🗿</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗿</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Dela+Gothic+One&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family: sans-serif; }
-  body { background:#0a0a0a; color:white; text-align:center; padding: 20px; }
-  .card {
-    max-width: 420px;
-    margin: 30px auto;
-    background: #151515;
-    border: 1px solid #2a2a2a;
-    border-radius: 20px;
-    padding: 30px 20px;
-  }
-  .emoji { font-size: 80px; }
-  h1 { font-size: 26px; margin: 10px 0 5px; }
-  p { color:#aaa; font-size: 14px; line-height: 1.5; }
-  .badge {
-    display:inline-block;
-    background:#1f6feb;
-    color:white;
-    padding: 5px 12px;
-    border-radius: 100px;
-    font-size: 12px;
-    margin: 12px 0;
-  }
-  a.btn {
-    display:block;
-    background:#25D366;
-    color:black;
-    font-weight:bold;
-    text-decoration:none;
-    padding: 14px;
-    border-radius: 12px;
-    margin-top: 15px;
-  }
-  a.btn2 {
-    display:block;
-    background:white;
-    color:black;
-    font-weight:bold;
-    text-decoration:none;
-    padding: 14px;
-    border-radius: 12px;
-    margin-top: 10px;
-  }
-  .code-list { text-align:left; margin-top: 20px; }
-  .code-list div {
-    background:#1e1e1e;
-    padding: 12px;
-    border-radius: 10px;
-    margin-bottom: 8px;
-    font-size: 14px;
-  }
-  .code-list span { float:right; color:#25D366; font-weight:bold; }
-  footer { margin-top:20px; color:#555; font-size:12px; }
+:root{--ink:#262421;--paper:#e8e4da;--page:#d3cfc5;--line:4px solid var(--ink);--shadow:8px 8px 0 var(--ink)}
+html.invert{--ink:#bdb9b0;--paper:#22211f;--page:#191817}
+html.invert .cover::before{opacity:.12}
+html.invert .term{background:#111;color:#bdb9b0}
+html.invert :is(.panel,.btn,.kanji){box-shadow:6px 6px 0 #000}
+html.invert .btn:active{box-shadow:none}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;color:var(--ink);line-height:1.5;
+ background:var(--page) radial-gradient(#0001 1.2px,transparent 1.6px) 0 0/12px 12px;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:4px dashed var(--ink);outline-offset:4px}
+main{max-width:1000px;margin:auto;padding:16px;display:grid;gap:22px;grid-template-columns:repeat(6,1fr)}
+.panel{background:var(--paper);border:var(--line);box-shadow:var(--shadow);position:relative;min-width:0}
+.full{grid-column:1/-1}.wide{grid-column:span 4}.half{grid-column:span 3}.thin{grid-column:span 2}
+h1,h2,.big{font-family:"Dela Gothic One",sans-serif;font-weight:400;line-height:1.1}
+h2{font-size:clamp(1.5rem,5vw,2.2rem);display:inline-block;background:var(--ink);color:var(--paper);padding:6px 16px;margin:-4px 0 18px -4px}
+.sfx{font-family:"Bangers","Dela Gothic One",sans-serif;letter-spacing:.04em;line-height:1;
+ -webkit-text-stroke:6px var(--paper);paint-order:stroke fill;text-shadow:4px 4px 0 #8886}
+
+/* cover */
+.cover{overflow:hidden;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;isolation:isolate}
+.cover::before{content:"";position:absolute;inset:-60%;z-index:-2;opacity:.22;
+ background:repeating-conic-gradient(var(--ink) 0 .6deg,transparent .6deg 6deg)}
+.cover::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 50%,var(--paper) 40%,transparent 78%)}
+.kanji{position:absolute;right:18px;top:18px;writing-mode:vertical-rl;font-size:clamp(3.6rem,16vw,8rem);
+ background:var(--paper);border:var(--line);padding:14px 4px;box-shadow:var(--shadow)}
+.don{position:absolute;left:14px;top:20px;font-size:clamp(4rem,17vw,9rem);transform:rotate(-12deg)}
+h1{font-size:clamp(3.8rem,17vw,9.5rem);-webkit-text-stroke:10px var(--paper);paint-order:stroke fill;text-shadow:6px 6px 0 #8886}
+.jp{font-family:"Dela Gothic One",sans-serif;background:var(--ink);color:var(--paper);align-self:flex-start;padding:4px 12px}
+.by{align-self:flex-start;background:var(--paper);border:var(--line);padding:2px 12px;margin-top:8px;font-weight:700}
+
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{font:700 1.05rem "Space Grotesk",sans-serif;border:var(--line);background:var(--paper);color:var(--ink);padding:12px 18px;
+ text-decoration:none;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn:active{transform:translate(5px,5px);box-shadow:none}
+
+/* speech bubble */
+.talk{padding:24px}
+.bubble{border:var(--line);border-radius:50%/38%;background:var(--paper);padding:30px 26px;text-align:center;font-weight:700;position:relative;margin-bottom:34px}
+.bubble::after{content:"";position:absolute;left:28%;bottom:-25px;width:30px;height:30px;background:var(--paper);
+ border-right:var(--line);border-bottom:var(--line);transform:rotate(45deg) skew(14deg,14deg)}
+.moai{font-size:5rem;filter:grayscale(1) contrast(1.4);line-height:1}
+
+.tone{background:var(--paper) radial-gradient(#8884 1.5px,transparent 2px) 0 0/12px 12px;padding:22px;display:flex;flex-direction:column;gap:16px;justify-content:center}
+.tone .btn{text-align:center}
+
+.web{grid-column:span 3;display:block;text-decoration:none;padding:18px;overflow:hidden;transition:transform .12s,box-shadow .12s}
+.web:hover,.web:focus-visible{transform:translate(-3px,-3px);box-shadow:12px 12px 0 var(--ink);background:var(--ink);color:var(--paper)}
+.web b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:1.5rem}
+.web small{display:block;font-weight:700;overflow-wrap:anywhere;text-decoration:underline;margin:4px 0 10px}
+.web p{border-top:3px dashed currentColor;padding-top:8px}
+.web.star,#webs .web:nth-child(6){grid-column:1/-1}
+.web.star b{font-size:clamp(2rem,8vw,3.6rem)}
+
+.head{grid-column:1/-1;justify-self:start;margin-top:14px}
+.head h2{margin:0;border:var(--line);box-shadow:5px 5px 0 var(--paper),9px 9px 0 var(--ink);transform:rotate(-2deg)}
+
+.pad{padding:22px}
+.npm a{display:block;margin-top:14px;text-align:left;overflow-wrap:anywhere}
+
+/* tankobon shelf */
+.shelf{display:flex;gap:8px;overflow-x:auto;align-items:flex-end;padding:14px 6px 0;border-bottom:14px solid var(--ink)}
+.spine{flex:1 0 50px;text-shadow:0 0 4px #8884;height:290px;border:var(--line);border-bottom:0;writing-mode:vertical-rl;display:flex;align-items:center;
+ justify-content:space-between;padding:12px 0;text-decoration:none;font-weight:700;background:var(--paper);transition:transform .12s}
+.spine:nth-child(3n+2){background:var(--ink);color:var(--paper);height:270px}
+.spine:nth-child(3n){background:var(--paper) radial-gradient(#0003 1.4px,transparent 1.8px) 0 0/8px 8px;height:305px}
+.spine span{background:var(--paper);color:var(--ink);padding:6px 3px;border:2px solid var(--ink)}
+.spine:hover,.spine:focus-visible{transform:translateY(-12px)}
+.hint{margin-top:12px;font-weight:700}
+
+.stack{display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:center;padding:26px}
+.stack span{font-size:clamp(2.4rem,9vw,4.6rem)}
+.stack span:nth-child(odd){transform:rotate(-6deg)}
+.stack span:nth-child(even){transform:rotate(5deg)}
+
+.term{background:#2b2926;color:#d8d4ca;padding:22px;box-shadow:8px 8px 0 #0006}
+.term pre{font:500 .95rem/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;min-height:8.5em;margin-bottom:16px}
+.term .btn{box-shadow:5px 5px 0 #777;border-color:#999}
+
+#boom{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;visibility:hidden;z-index:9}
+#boom.go{visibility:visible;animation:boom .8s steps(8) forwards}
+#boom span{font-size:clamp(7rem,38vw,20rem)}
+@keyframes boom{0%{transform:scale(.3) rotate(-15deg)}30%{transform:scale(1.15) rotate(4deg)}45%{transform:scale(1) rotate(-3deg)}100%{transform:scale(1.05);opacity:0}}
+footer{grid-column:1/-1;text-align:center;font-weight:700;padding:10px 0 26px}
+
+@media(max-width:700px){
+ .wide,.half,.thin,.web{grid-column:1/-1}
+ .cover{min-height:560px}
+ main{gap:20px;padding:14px 18px 14px 14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<main>
+  <header class="panel cover full">
+    <div class="sfx don" aria-hidden="true">ドン!!</div>
+    <div class="big kanji" lang="ja" data-k="kanji"></div>
+    <h1 data-k="name"></h1>
+    <div class="jp" lang="ja" data-k="japan"></div>
+    <div class="by">by <span data-k="author"></span></div>
+  </header>
 
-<div class="card">
-  <div class="emoji">🗿</div>
-  <h1>OVAL</h1>
-  <p>Share Code Bot WhatsApp<br>Gratis, No Ribet, Langsung Jalan</p>
-  <div class="badge">🔥</div>
+  <section class="panel talk wide">
+    <p class="bubble">Yo! Ini web gua.<br>Isinya coding, manga, anime, sama hal gabut lainnya wkwk.</p>
+    <div class="moai" role="img" aria-label="moai">🗿</div>
+  </section>
+  <nav class="panel tone thin" aria-label="Kontak">
+    <a class="btn" id="wa" target="_blank" rel="noopener">Chat WhatsApp</a>
+    <a class="btn" id="ch" target="_blank" rel="noopener">Channel WhatsApp</a>
+    <a class="btn" id="gh" target="_blank" rel="noopener">GitHub 404oval</a>
+    <button class="btn" id="ink" aria-pressed="false">Balik tinta</button>
+  </nav>
 
-  <a class="btn" href="https://whatsapp.com/channel/0029Vb9fLIaCcW4kBde0TN0b">📲 FOLLOW CHANNEL WA</a>
-  <a class="btn2" href="https://github.com/404oval">💻 GITHUB GUA</a>
+  <div class="head"><h2>Web yang aktif</h2></div>
+  <div id="webs" style="display:contents"></div>
 
-  <div class="code-list">
-    <div>🔍 Plugin TikTok Search <span>NEW</span></div>
-    <div>🤖 Plugin Aldo API <span>HOT</span></div>
-    <div>📌 Plugin Pin Pesan <span>NEW</span></div>
-    <div>⚡ Plugin Lainnya <span>SOON</span></div>
-  </div>
+  <section class="panel pad npm half">
+    <h2>Paket npm</h2>
+    <div id="npm"></div>
+  </section>
+  <section class="panel stack half" id="stack" aria-label="Stack"></section>
 
-  <footer>© 2026 OVAL • 🗿.oval.my.id</footer>
-</div>
+  <section class="panel pad full">
+    <h2>Rak domain</h2>
+    <div class="shelf" id="shelf"></div>
+    <p class="hint">Geser raknya, tap bukunya buat buka.</p>
+  </section>
 
+  <section class="panel term full">
+    <pre id="out" aria-live="polite">$ node</pre>
+    <button class="btn" id="run">Jalankan valen.run()</button>
+  </section>
+
+  <footer>© <span data-k="author"></span>. Dibuat sambil mualas 🗿</footer>
+</main>
+<div id="boom" aria-hidden="true"><span class="sfx">ドン!</span></div>
+
+<script>
+const valen = {
+  name: "VaLenT",
+  author: "ValenSinaga",
+  kanji: "野望流",
+  japan: "ヴァレン・シナガ",
+
+  contact: {
+    whatsapp: "https://wa.me/message/KSUCAXCZD2UMK1",
+    channel: "https://whatsapp.com/channel/0029Vb9fLIaCcW4kBde0TN0b",
+    github: "https://github.com/404oval",
+  },
+
+  // [judul, url, catatan]
+  webActive: {
+    main:       ["Main",        "https://v4l3n.web.id",         "web gabrut jier 😿"],
+    paste:      ["Paste",       "https://codekuoval.vercel.app","niat nya sih bikin snippet gitulah, tapi mualas 🗿"],
+    musicV1:    ["Music V1",    "https://valmsc.vercel.app",    "web gabut doang rek 🗿"],
+    musicV2:    ["Music V2",    "https://e.oval.my.id",         "Ini anime, donghua, music, dll"],
+    api:        ["API",         "https://apioval.vercel.app",   "Ga di lanjutin, mualas 🗿"],
+    short:      ["Shortlink",   "https://ov.xo.je",             "Ga di lanjutin, mualas 🗿"],
+    WebGabrut:  ["Web Gabrut",  "https://🗿.oval.my.id",        "make emoji wkwk"],
+  },
+
+  npm: {
+    baileysV1: "https://www.npmjs.com/package/@404oval/baileys",
+    baileysV2: "https://www.npmjs.com/package/ovalxixi",
+  },
+
+  domains: [
+    "https://v4l3n.web.id", "https://valz.my.id", "https://vl.my.id", "https://oval.my.id",
+    "https://valenmanga.my.id", "https://valenmusik.my.id", "https://valenanime.my.id",
+    "https://codekuoval.vercel.app", "https://valmsc.vercel.app",
+    "https://apioval.vercel.app", "https://ov.xo.je",
+  ],
+
+  stack: ["coding", "manga", "anime", "music", "tools", "api", "bot", "ai"],
+
+  run() {
+    const boom = document.getElementById("boom");
+    boom.classList.remove("go"); void boom.offsetWidth; boom.classList.add("go");
+    document.getElementById("out").textContent = [
+      "> valen.run()",
+      `${this.name} (${this.kanji}) aktif`,
+      `${Object.keys(this.webActive).length} web, ${this.domains.length} domain, ${Object.keys(this.npm).length} paket npm`,
+      `stack: ${this.stack.join(", ")}`,
+      "status: mualas 🗿",
+    ].join("\n");
+  },
+};
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+};
+const host = url => url.replace(/^https?:\/\//, "");
+const out = { target: "_blank", rel: "noopener" };
+
+document.querySelectorAll("[data-k]").forEach(e => e.textContent = valen[e.dataset.k]);
+$("wa").href = valen.contact.whatsapp;
+$("ch").href = valen.contact.channel;
+$("gh").href = valen.contact.github;
+
+for (const [key, [title, url, note]] of Object.entries(valen.webActive))
+  $("webs").append(el("a", { ...out, href: url, className: "panel web" + (key === "main" || key === "WebGabrut" ? " star" : "") },
+    el("b", {}, title), el("small", {}, host(url)), el("p", {}, note)));
+
+for (const url of Object.values(valen.npm))
+  $("npm").append(el("a", { ...out, href: url, className: "btn" }, url.split("/package/")[1]));
+
+valen.domains.forEach(url =>
+  $("shelf").append(el("a", { ...out, href: url, className: "spine" }, host(url), el("span", {}, "巻"))));
+
+valen.stack.forEach(s => $("stack").append(el("span", { className: "sfx" }, s)));
+
+$("run").onclick = () => valen.run();
+$("ink").onclick = e => e.target.setAttribute("aria-pressed", document.documentElement.classList.toggle("invert"));
+valen.run();
+</script>
 </body>
 </html>
